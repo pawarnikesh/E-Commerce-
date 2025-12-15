@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Admin Panel</h2>
+
+  <div class="mb-3">
+    <a class="btn btn-success" href="{{ url_for('admin_new_product') }}">Add New Product</a>
+    <a class="btn btn-secondary ms-2" href="{{ url_for('admin_export') }}">Export Products (Excel)</a>
+    <a class="btn btn-outline-primary ms-2" href="{{ url_for('admin_export_orders') }}">Export Orders (Excel)</a>
+  </div>
+
+  <div class="mb-4">
+    <h5>Sales Summary</h5>
+    <p>Total orders: {{ total_orders }} — Total revenue: ${{ '%.2f'|format(total_revenue or 0) }}</p>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Edit</th></tr></thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>${{ '%.2f'|format(p.price) }}</td>
+          <td>{{ p.stock }}</td>
+          <td><a href="{{ url_for('admin_edit_product', pid=p.id) }}" class="btn btn-sm btn-outline-primary">Edit</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

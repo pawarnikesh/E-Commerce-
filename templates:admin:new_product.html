@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>New Product</h2>
+  <form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.name.label }}{{ form.name(class_="form-control") }}
+      {% for e in form.name.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.price.label }}{{ form.price(class_="form-control") }}
+      {% for e in form.price.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.stock.label }}{{ form.stock(class_="form-control") }}
+      {% for e in form.stock.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.image.label }}{{ form.image(class_="form-control") }}
+      {% for e in form.image.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.image_url.label }}{{ form.image_url(class_="form-control") }}
+      {% for e in form.image_url.errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3 form-check">
+      {{ form.best_seller(class_="form-check-input") }} {{ form.best_seller.label(class_="form-check-label") }}
+    </div>
+    <div class="mb-3">
+      {{ form.description.label }}{{ form.description(class_="form-control") }}
+    </div>
+    {{ form.submit(class_="btn btn-primary") }}
+  </form>
+{% endblock %}

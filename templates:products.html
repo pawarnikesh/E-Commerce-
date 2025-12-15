@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Products</h2>
+  {% if q %}<p>Search results for "{{ q }}"</p>{% endif %}
+  <div class="row">
+    {% for p in products %}
+      <div class="col-md-3">
+        <div class="card mb-3">
+          <img src="{{ p.image_url }}" class="card-img-top" alt="{{ p.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text">{{ p.description[:80] }}{% if p.description|length > 80 %}...{% endif %}</p>
+            <p class="mb-1">${{ '%.2f'|format(p.price) }}</p>
+            <a href="{{ url_for('product_page', product_id=p.id) }}" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if pagination and pagination.pages > 1 %}
+    <nav aria-label="Page navigation">
+      <ul class="pagination">
+        {% if pagination.has_prev %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('products', page=pagination.prev_num, q=q) }}">Previous</a></li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+        {% for pnum in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+          {% if pnum %}
+            {% if pnum == pagination.page %}
+              <li class="page-item active"><span class="page-link">{{ pnum }}</span></li>
+            {% else %}
+              <li class="page-item"><a class="page-link" href="{{ url_for('products', page=pnum, q=q) }}">{{ pnum }}</a></li>
+            {% endif %}
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+        {% endfor %}
+        {% if pagination.has_next %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('products', page=pagination.next_num, q=q) }}">Next</a></li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}

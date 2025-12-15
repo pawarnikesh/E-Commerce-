@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Your Cart</h2>
+  <form method="post" action="{{ url_for('update_cart') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <table class="table">
+      <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>${{ '%.2f'|format(item.product.price) }}</td>
+            <td>
+              <input name="quantity_{{ item.id }}" type="number" min="0" max="{{ item.product.stock + item.quantity }}" value="{{ item.quantity }}" class="form-control w-50">
+            </td>
+            <td>${{ '%.2f'|format(item.subtotal) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-between">
+      <div>
+        <button type="submit" class="btn btn-secondary">Update Cart</button>
+      </div>
+      <div>
+        <strong>Total: ${{ '%.2f'|format(total) }}</strong>
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary ms-3">Checkout</a>
+      </div>
+    </div>
+  </form>
+{% endblock %}
